@@ -1,6 +1,6 @@
 # myss
 
-選択文字列と周辺の文章から語・意味・表現を解釈し、その場で挿入するmacOS言語アシスタント
+選択文字列と周辺の文章から語・意味・表現を解釈し、その場で挿入するmacOS言語アシスタント。
 
 Apple IntelligenceのオンデバイスLLMを利用し、Mac上で動作する。
 
@@ -28,7 +28,7 @@ Apple IntelligenceのオンデバイスLLMを利用し、Mac上で動作する�
    - `⌘Enter`: 選択中の候補、または説明をコピー
    - `Esc`: 閉じる
 
-検索モードの選択はなく、意図はAIが判定します
+検索モードの選択はなく、意図はAIが判定します。
 
 ### 履歴
 
@@ -53,7 +53,7 @@ Apple IntelligenceのオンデバイスLLMを利用し、Mac上で動作する�
 - 文書全体は読み取りません
 - 設定の「詳細」→「最後にオンデバイスAIへ渡した内容を表示」で確認できます
 
-同じ内容の問い合わせは10分間メモリキャッシュから返し、再生成の計算量を減らします
+同じ内容の問い合わせは10分間メモリキャッシュから返し、再生成の計算量を減らします。
 
 ## オンデバイスAI
 
@@ -65,7 +65,7 @@ Apple IntelligenceのオンデバイスLLMを利用し、Mac上で動作する�
 
 ## アプリのビルド
 
-標準の開発フローは次の1コマンドです
+標準の開発フローは次の1コマンドです。
 
 ```sh
 Scripts/build-app.sh --install --restart
@@ -76,8 +76,8 @@ Scripts/build-app.sh --install --restart
 3. `codesign --verify`に成功した場合だけ`~/Applications/myss.app`へ配置
 4. 旧myssの終了を確認してから新しいmyssを起動
 
-myssはAccessibility権限を使うため、開発時も固定のcodesigning identityで署名します
-同じbundle identifierと証明書で署名し続けることで、再ビルドしてもAccessibility権限が維持されます
+myssはAccessibility権限を使うため、開発時も固定のcodesigning identityで署名します。
+同じbundle identifierと証明書で署名し続けることで、再ビルドしてもAccessibility権限が維持されます。
 
 署名identityの決め方
 
@@ -89,7 +89,7 @@ myssはAccessibility権限を使うため、開発時も固定のcodesigning ide
 export MYSS_CODESIGN_IDENTITY="Apple Development: ..."
 ```
 
-ad-hoc署名が必要な場合だけ`--adhoc`を付けます（Accessibility権限は再ビルドごとに外れる可能性があります）
+ad-hoc署名が必要な場合だけ`--adhoc`を付けます（Accessibility権限は再ビルドごとに外れる可能性があります）。
 
 ### 初回セットアップ
 
@@ -98,11 +98,11 @@ ad-hoc署名が必要な場合だけ`--adhoc`を付けます（Accessibility権�
 3. システム設定の「プライバシーとセキュリティ」→「アクセシビリティ」でmyssを許可
 4. 初回起動画面でオンデバイスAIが「利用可能」になっていることを確認し、「開始」を押す
 
-以降はコードを修正して`Scripts/build-app.sh --install --restart`を実行するだけで確認できます
-TerminalやPythonは利用に不要です
+以降はコードを修正して`Scripts/build-app.sh --install --restart`を実行するだけで確認できます。
+TerminalやPythonは利用に不要です。
 
-Accessibility権限がない場合は、パネル上部に「アクセシビリティ権限がありません」と表示されます
-設定の「詳細」→「選択取得診断」の`Accessibility trusted`でも確認できます
+Accessibility権限がない場合は、パネル上部に「アクセシビリティ権限がありません」と表示されます。
+設定の「詳細」→「選択取得診断」の`Accessibility trusted`でも確認できます。
 
 ## 開発用実行
 
@@ -110,10 +110,10 @@ Accessibility権限がない場合は、パネル上部に「アクセシビリ�
 swift run myss
 ```
 
-Debug buildでは選択文字列の取得経路を`[myss][context]`で出力します（文字列そのものは出力しません）
-`MYSS_AX_ATTRIBUTES=1 swift run myss`で、対象要素が公開している属性名も出力します
+Debug buildでは選択文字列の取得経路を`[myss][context]`で出力します（文字列そのものは出力しません）。
+`MYSS_AX_ATTRIBUTES=1 swift run myss`で、対象要素が公開している属性名も出力します。
 
-許可後に反映されない場合は、システム設定の「プライバシーとセキュリティ」→「アクセシビリティ」で実行元のターミナルを許可してから再起動します
+許可後に反映されない場合は、システム設定の「プライバシーとセキュリティ」→「アクセシビリティ」で実行元のターミナルを許可してから再起動します。
 
 ## テスト
 
